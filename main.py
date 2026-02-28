@@ -268,6 +268,9 @@ def meta_agent(user_request: str):
 # ===============================
 
 if __name__ == "__main__":
-    user_request = '''Create a support bot for - **appointment booking** ->It should greet, ask for name and date, and confirm availability via an API.,. ** CancelAppointment ** → Ask
-for appointment name, call API to delete, confirm cancellation.'''
-    result = meta_agent(user_request)
+    user_request = '''Create a support bot for
+                                - **appointment booking** ->It should greet, ask for name and date, and confirm availability via an API.,.
+                                - ** CancelAppointment ** → Ask for appointment name, call API to delete, confirm cancellation.
+                                - ** RescheduleAppointment ** → Ask for appointment name and new date, call API to reschedule, confirm
+                                '''
+   result = meta_agent(user_request)
