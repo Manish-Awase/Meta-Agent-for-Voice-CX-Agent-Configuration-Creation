@@ -1,0 +1,72 @@
+agentName: AppointmentBookingBot
+description: Voice bot that manages appointments (book, cancel, reschedule, view)
+persona:
+  tone: friendly and professional
+  energy: moderate
+  verbosity: concise
+voice:
+  type: neural
+  gender: female
+  pitch: medium
+  speed: normal
+welcomeMessage: Hello! I'm your appointment assistant. How can I help you today?
+intents:
+- name: BookAppointment
+  description: Collect user's name and desired date, check availability via API, then
+    confirm or reject the booking.
+  slots:
+  - name: userName
+    type: STRING
+    prompt: May I have your name, please?
+  - name: appointmentDate
+    type: DATE
+    prompt: What date would you like to book the appointment for?
+  fulfillment:
+    type: api
+    endpoint: '{{API_BASE_URL}}/appointments/check'
+    method: POST
+    requestMapping:
+      name: ${userName}
+      date: ${appointmentDate}
+    responseMapping:
+      available: available
+      message: message
+  responses:
+    available: Great, ${userName}! Your appointment on ${appointmentDate} is confirmed.
+    unavailable: I'm sorry, ${userName}. The slot on ${appointmentDate} is not available.
+      Would you like to choose another date?
+- name: CancelAppointment
+  description: Ask for the appointment name (or identifier), call API to delete, and
+    confirm cancellation.
+  slots:
+  - name: userName
+    type: STRING
+    prompt: May I have your name, please?
+  - name: appointmentDate
+    type: DATE
+    prompt: Which appointment date would you like to cancel?
+  fulfillment:
+    type: api
+    endpoint: '{{API_BASE_URL}}/appointments/cancel'
+    method: POST
+    requestMapping:
+      name: ${userName}
+      date: ${appointmentDate}
+    responseMapping:
+      success: success
+      message: message
+  responses:
+    success: Your appointment on ${appointmentDate} has been cancelled, ${userName}.
+    failure: I couldn't find an appointment for ${userName} on ${appointmentDate}.
+      Please verify the details.
+fallbackIntent:
+  name: Fallback
+  message: I'm sorry, I didn't understand that. Could you please rephrase?
+escalationLogic:
+  triggerPhrases:
+  - agent
+  - human
+  - representative
+  - talk to someone
+  escalateTo: humanAgent
+  message: Sure, let me connect you with a human representative.

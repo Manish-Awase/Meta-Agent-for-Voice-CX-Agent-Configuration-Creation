@@ -1,0 +1,57 @@
+functions:
+  functions:
+  - name: CheckAvailability
+    description: Verifies whether a requested appointment slot is available for a
+      given user and date.
+    parameters:
+      type: object
+      properties:
+        userName:
+          type: string
+          description: Name of the user requesting the appointment
+        appointmentDate:
+          type: string
+          format: date
+          description: Desired appointment date (YYYY-MM-DD)
+      required:
+      - userName
+      - appointmentDate
+    outputs:
+      type: object
+      properties:
+        available:
+          type: boolean
+          description: True if the slot is free
+        message:
+          type: string
+          description: "Human\u2011readable message describing the result"
+      required:
+      - available
+      - message
+  - name: DeleteAppointment
+    description: Cancels an existing appointment for a given user and date.
+    parameters:
+      type: object
+      properties:
+        userName:
+          type: string
+          description: Name of the user who booked the appointment
+        appointmentDate:
+          type: string
+          format: date
+          description: Date of the appointment to cancel (YYYY-MM-DD)
+      required:
+      - userName
+      - appointmentDate
+    outputs:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: True if the cancellation succeeded
+        message:
+          type: string
+          description: "Human\u2011readable confirmation or error message"
+      required:
+      - success
+      - message
