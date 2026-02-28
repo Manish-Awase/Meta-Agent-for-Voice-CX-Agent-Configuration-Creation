@@ -59,9 +59,9 @@ This setup allows for modular **Agent Creator**, **Function Creator**, and **Ass
 ### Customizing
 
 **Add your `
-groq_API_KEY`,`groq_MODEL` into main.py **
+groq_API_KEY` in .env file, add `groq_MODEL` into main.py **
 
-- Modify `main.py` to add custom inputs
+- Modify `main.py` to add custom inputs instructions
 
 # Run the Code
 ```bash
